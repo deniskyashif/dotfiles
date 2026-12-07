@@ -21,7 +21,9 @@ Existing files are backed up as `*.bak`. Re-running is safe.
 
 ## Not in this repo
 
-- `~/.authinfo`: the gptel/Azure Foundry key. Create it by hand on each machine.
+- Real secrets. `authinfo/.authinfo.example` is a template with a placeholder key; `install.sh` copies it to
+  `~/.authinfo` (mode 600) if that file doesn't exist. Edit it to set the actual gptel/Azure Foundry key.
+  Never commit `~/.authinfo` itself.
 
 ## Markdown preview
 

@@ -64,10 +64,19 @@ link "$REPO/markdown-preview/header.html"   "$HOME/.config/markdown-preview/head
 link "$REPO/git/.gitconfig"                 "$HOME/.gitconfig"
 link "$REPO/zsh/.zshrc"                     "$HOME/.zshrc"
 
+echo "== authinfo =="
+if [ ! -e "$HOME/.authinfo" ]; then
+  cp "$REPO/authinfo/.authinfo.example" "$HOME/.authinfo"
+  chmod 600 "$HOME/.authinfo"
+  echo "created  ~/.authinfo from template -- edit it and set your real API key"
+else
+  echo "ok       ~/.authinfo exists (left untouched)"
+fi
+
 cat <<'EOF'
 
 Done. Manual steps:
-  - Create ~/.authinfo with your gptel/Azure key (not stored in this repo).
+  - Put your real gptel/Azure key into ~/.authinfo (the repo only has a template).
   - Start Emacs; Spacemacs installs its packages on first launch.
   - Open a new shell (zplug will offer to install plugins).
 EOF
