@@ -44,3 +44,8 @@ and is not tracked.
 
 `SPC m c P` in a markdown buffer renders via pandoc with GitHub CSS and mermaid diagrams
 (`markdown-preview/header.html`). The CSS and mermaid load from a CDN, so you need to be online.
+
+## macOS: Emacs Plus
+
+The Brewfile installs `d12frosted/emacs-plus@30` (not the `emacs` cask). To get it in `/Applications`, run
+`ln -s "$(brew --prefix emacs-plus@30)/Emacs.app" /Applications` after install.

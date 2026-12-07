@@ -1,6 +1,8 @@
+tap "d12frosted/emacs-plus"
+
 brew "git"
 brew "hunspell"
 brew "pandoc"
 brew "zplug"
 brew "nvm"
-cask "emacs"
+brew "emacs-plus@30"
