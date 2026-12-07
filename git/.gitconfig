@@ -1,0 +1,28 @@
+[user]
+    name = Denis Kyashif
+    email = denis.kyashif@gmail.com
+[credential]
+    helper = osxkeychain
+[push]
+    default = current
+[core]
+    editor = vim
+[alias]
+    a = "add -A"
+    b = branch
+    c = commit
+    co = checkout
+    d = diff
+    ds = "diff --staged"
+    f = fetch
+    l = "log --graph --decorate --pretty='format:%C(yellow)%h%Cgreen%d%Creset %s%C(white) (%an, %ar)%Creset' --abbrev-commit"
+    ls = ls-files
+    pl = "pull --rebase=preserve"
+    ps = push
+    pfl = "push --force-with-lease"
+    ri = "rebase -i"
+    s = status
+    st = stash
+    today = "log --stat --since='1 Day Ago' --graph --pretty=oneline --abbrev-commit --date=relative"
+[init]
+	defaultBranch = main

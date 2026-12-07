@@ -1,0 +1,6 @@
+brew "git"
+brew "hunspell"
+brew "pandoc"
+brew "zplug"
+brew "nvm"
+cask "emacs"
