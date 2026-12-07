@@ -1,8 +1,8 @@
 [user]
     name = Denis Kyashif
     email = denis.kyashif@gmail.com
-[credential]
-    helper = osxkeychain
+[include]
+    path = ~/.gitconfig.local
 [push]
     default = current
 [core]

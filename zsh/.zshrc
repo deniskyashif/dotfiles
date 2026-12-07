@@ -99,38 +99,47 @@ source $ZSH/oh-my-zsh.sh
 # Aliases
 alias zshconfig="vi ~/.zshrc"
 alias ohmyzsh="vi ~/.oh-my-zsh"
-alias wrk="cd ~/workspace"
+alias wrk="cd ~/Workspace"
 alias cls="clear"
 
-export PATH="/opt/homebrew/opt/node@18/bin:$PATH"
-export PATH="$PATH:$HOME/.dotnet/tools"
+if [ -x /opt/homebrew/bin/brew ]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+  export PATH="/opt/homebrew/opt/node@18/bin:$PATH"
+fi
+[ -d "$HOME/.dotnet/tools" ] && export PATH="$PATH:$HOME/.dotnet/tools"
 
 # Load Angular CLI autocompletion.
 # source <(ng completion script)
 
 # brew install pure zplug
-export ZPLUG_HOME="$(brew --prefix)/opt/zplug"
-source $ZPLUG_HOME/init.zsh
+if command -v brew >/dev/null 2>&1 && [ -d "$(brew --prefix)/opt/zplug" ]; then
+  export ZPLUG_HOME="$(brew --prefix)/opt/zplug"
+else
+  export ZPLUG_HOME="$HOME/.zplug"
+fi
+[ -s "$ZPLUG_HOME/init.zsh" ] && source $ZPLUG_HOME/init.zsh
 
-zplug "mafredri/zsh-async", from:github
-zplug "sindresorhus/pure", use:pure.zsh, from:github, as:theme
-zplug "zdharma/fast-syntax-highlighting", as:plugin, defer:2
-zplug "zsh-users/zsh-autosuggestions", as:plugin, defer:2
-zplug load
+if (( $+functions[zplug] )); then
+  zplug "mafredri/zsh-async", from:github
+  zplug "sindresorhus/pure", use:pure.zsh, from:github, as:theme
+  zplug "zdharma/fast-syntax-highlighting", as:plugin, defer:2
+  zplug "zsh-users/zsh-autosuggestions", as:plugin, defer:2
+  zplug load
 
-# Install plugins if there are plugins that have not been installed
-if ! zplug check --verbose; then
-    printf "Install? [y/N]: "
-    if read -q; then
-        echo; zplug install
-    fi
+  # Install plugins if there are plugins that have not been installed
+  if ! zplug check --verbose; then
+      printf "Install? [y/N]: "
+      if read -q; then
+          echo; zplug install
+      fi
+  fi
 fi
 
-export PATH="/opt/homebrew/opt/node@24/bin:$PATH"
+[ -d /opt/homebrew/opt/node@24/bin ] && export PATH="/opt/homebrew/opt/node@24/bin:$PATH"
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # Added by get-aspire-cli.sh
-export PATH="$HOME/.aspire/bin:$PATH"
+[ -d "$HOME/.aspire/bin" ] && export PATH="$HOME/.aspire/bin:$PATH"

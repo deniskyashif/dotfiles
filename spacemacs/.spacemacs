@@ -611,6 +611,11 @@ before packages are loaded."
                 '((continuation . nil)
                   (truncation . nil)))
 
+  ;; --- WSL: open previews in the Windows browser ---
+  (when (and (eq system-type 'gnu/linux) (getenv "WSL_DISTRO_NAME"))
+    (setq browse-url-browser-function 'browse-url-generic
+          browse-url-generic-program "wslview"))
+
   ;; --- Writing ---
   (with-eval-after-load 'markdown-mode
     (setq markdown-command
