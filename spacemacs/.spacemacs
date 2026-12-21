@@ -49,6 +49,9 @@ This function should only modify configuration layer settings."
      git
      helm
      lsp
+     (latex :variables
+            latex-enable-folding t
+            latex-enable-auto-fill nil)
      markdown
      multiple-cursors
      org
@@ -599,6 +602,7 @@ before packages are loaded."
 
   (with-eval-after-load 'evil
     (dolist (hook '(markdown-mode-hook
+                    LaTeX-mode-hook
                     org-mode-hook
                     text-mode-hook))
       (add-hook hook
@@ -626,8 +630,8 @@ before packages are loaded."
   (setq ispell-program-name (or (executable-find "hunspell") "hunspell")
         ispell-dictionary "en_US")
   (with-eval-after-load 'olivetti
-    (setq olivetti-body-width 102))
-  (dolist (hook '(org-mode-hook markdown-mode-hook))
+    (setq olivetti-body-width 120))
+  (dolist (hook '(org-mode-hook markdown-mode-hook LaTeX-mode-hook))
     (add-hook hook #'olivetti-mode)
     (add-hook hook #'visual-line-mode)
     (add-hook hook #'flyspell-mode))

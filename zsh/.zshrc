@@ -143,3 +143,8 @@ export NVM_DIR="$HOME/.nvm"
 
 # Added by get-aspire-cli.sh
 [ -d "$HOME/.aspire/bin" ] && export PATH="$HOME/.aspire/bin:$PATH"
+
+# dotnetup
+if [ -x "$HOME/.dotnetup/dotnetup" ]; then
+    eval "$("$HOME/.dotnetup/dotnetup" env script --shell zsh --dotnet --dotnetup)"
+fi
